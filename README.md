@@ -74,7 +74,8 @@ rule-providers:
 - `convert-ruleset` 会**静默接受**这些行（exit 0）但 mrs 语义丢失——`lint.sh` 主动拦截。
 
 ### Clash domain wildcard 语义（mihomo `component/trie/domain.go`）
-- `*` 严格匹配 **1 个 label**（不含 `.`）
+- `*` 不跨 `.`；单独作为一段时匹配 **1 个 label**
+- `*suffix` 可匹配同一 label 内的非空前缀：`*foo` 能覆盖 `api-foo`，但不覆盖裸 `foo` 或 `foo-api`
 - `+` 多段，只能在最左：`+.foo.com` = `foo.com` + 任意层子域
 - `.` dot wildcard，多段但不含裸域名：`.foo.com` = 任意层子域（不含 `foo.com` 本身）
 
@@ -83,8 +84,11 @@ KEYWORD 等价"任意位置含子串"语义在 mrs 下做不到一行覆盖。�
 ```
 +.X.*       # 覆盖 X.com / X.io / xxx.X.tw 等单段 TLD
 +.X.*.*     # 覆盖 X.com.tw / xxx.X.com.hk 等双段 TLD（真实 ccTLD 最多 2 段）
++.*X.*      # 可选：覆盖 api-X.com / xxx.api-X.io 等 label 前缀变体
++.*X.*.*    # 可选：补 api-X.com.tw 等双段 TLD
 ```
-两行收口覆盖 99%+ 真实场景，**比 KEYWORD 更精确**（不会误伤 label 内部含 X 子串的无关域名）。
+前两行覆盖裸 label；存在 `api-X` 这类前缀变体时再加后两行。它们仍比 KEYWORD 更精确，
+不会误伤 `X-api.com` 这类 label 后缀变体。
 
 机制级证据：mihomo `component/trie/domain_test.go` 的 `TestTrie_Wildcard`，覆盖 `+.stun.*.*` 命中 `global.stun.website.com` 等用例。
 

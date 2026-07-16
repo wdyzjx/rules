@@ -13,6 +13,10 @@
 +.huacloud.*
 +.huacloud.*.*
 
+# === 花云订阅转换入口（api-huacloud）===
++.api-huacloud.*
++.api-huacloud.*.*
+
 # === 花云英文别名 ===
 +.flowercloud.*
 +.flowercloud.*.*

@@ -1,6 +1,6 @@
-# airport.list — 机场节点域名（domain text → airport.mrs）
+# airport.list — 机场节点及外部监控的直连基础设施（domain text → airport.mrs）
 #
-# 全部用 wildcard 覆盖任意 TLD（机场常换 TLD），不维护精确 SUFFIX。
+# 机场域名用 wildcard 覆盖任意 TLD（机场常换 TLD）；外部服务使用精确域名。
 # 语义：mihomo clash wildcard `*` 不跨 label；`+.X.*` 覆盖任意层子域 + 单段 TLD，
 # `+.X.*.*` 补双段 TLD（如 .com.tw / .com.hk）。`+.*X.*` 则覆盖 label 以 X 结尾的前缀变体。
 # 机制级证据：mihomo component/trie/domain_test.go TestTrie_Wildcard。
@@ -26,3 +26,6 @@
 # === 花云 API CDN 端点（xmancdn）===
 +.xmancdn.*
 +.xmancdn.*.*
+
+# === 外部监控心跳（不依赖代理节点） ===
+hc-ping.com

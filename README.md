@@ -7,7 +7,7 @@
 ```
 source/                   # 人维护的源 list（含注释 + wildcard 注解）
 ├── direct.list           # 公共直连：DoH 自上游 + 镜像 + 海外可达 CDN
-├── airport.list          # 机场节点域名（wildcard 覆盖任意 TLD）
+├── airport.list          # 机场节点域名（wildcard 覆盖任意 TLD）及外部监控直连
 ├── intranet_dod.list     # 阿里相关 + 内网域名
 ├── intranet_dod_ip.list  # 内网 IP 段（30/8、11/8）
 ├── proxylite_domain.list # 强制代理白名单·域名（fork qichiyu/rule）
